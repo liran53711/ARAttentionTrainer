@@ -1,0 +1,471 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1795936583706,
+  "projectRoot": "D:\\Development\\Unity\\ARAttentionTrainer",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "Assets": {
+      "path": "Assets",
+      "purpose": "Static assets",
+      "fileCount": 19,
+      "lastAccessed": 1795936583650,
+      "keyFiles": [
+        "Art.meta",
+        "InputSystem_Actions.inputactions",
+        "InputSystem_Actions.inputactions.meta",
+        "Materials.meta",
+        "Models.meta"
+      ]
+    },
+    "build": {
+      "path": "build",
+      "purpose": "Build output",
+      "fileCount": 0,
+      "lastAccessed": 1795936583650,
+      "keyFiles": []
+    },
+    "Builds": {
+      "path": "Builds",
+      "purpose": null,
+      "fileCount": 165,
+      "lastAccessed": 1795936583652,
+      "keyFiles": [
+        "anim-probe.log",
+        "ARAttention-device.apk",
+        "ARAttention-release.apk",
+        "build-both-v10-expressions.log",
+        "build-both-v10-point.log"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 4,
+      "lastAccessed": 1795936583652,
+      "keyFiles": [
+        "assets-index.md",
+        "git-guide.md",
+        "README.md",
+        "test-video-guide.md"
+      ]
+    },
+    "Library": {
+      "path": "Library",
+      "purpose": null,
+      "fileCount": 29,
+      "lastAccessed": 1795936583653,
+      "keyFiles": [
+        "AnnotationManager",
+        "ArtifactDB",
+        "ArtifactDB-lock",
+        "BuildPlayer.prefs",
+        "BuildProfileContext.asset"
+      ]
+    },
+    "Logs": {
+      "path": "Logs",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1795936583654,
+      "keyFiles": [
+        "Packages-Update.log",
+        "shadercompiler-UnityShaderCompiler.exe-0.log"
+      ]
+    },
+    "Packages": {
+      "path": "Packages",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1795936583654,
+      "keyFiles": [
+        "manifest.json",
+        "packages-lock.json"
+      ]
+    },
+    "ProjectSettings": {
+      "path": "ProjectSettings",
+      "purpose": null,
+      "fileCount": 25,
+      "lastAccessed": 1795936583655,
+      "keyFiles": [
+        "AudioManager.asset",
+        "ClusterInputManager.asset",
+        "DynamicsManager.asset",
+        "EditorBuildSettings.asset",
+        "EditorSettings.asset"
+      ]
+    },
+    "source-art": {
+      "path": "source-art",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1795936583655,
+      "keyFiles": []
+    },
+    "tools": {
+      "path": "tools",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1795936583656,
+      "keyFiles": [
+        "analyze_sessions.py",
+        "pull_sessions.sh"
+      ]
+    },
+    "UserSettings": {
+      "path": "UserSettings",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1795936583656,
+      "keyFiles": [
+        "EditorUserSettings.asset",
+        "Search.index",
+        "Search.settings"
+      ]
+    },
+    "Assets\\Models": {
+      "path": "Assets\\Models",
+      "purpose": "Data models",
+      "fileCount": 6,
+      "lastAccessed": 1795936583657,
+      "keyFiles": [
+        "blazeface_face.onnx",
+        "blazeface_face.onnx.meta",
+        "selfie_seg_landscape.onnx"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "Assets/Scripts/Editor/DeviceSceneCreator.cs",
+      "accessCount": 2.043662922356398,
+      "lastAccessed": 1795789454818,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/M3DebugDriver.cs",
+      "accessCount": 3.273059125135131,
+      "lastAccessed": 1795937143207,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/StardustPath.cs",
+      "accessCount": 15.682178440568087,
+      "lastAccessed": 1795524117520,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/IPWorldView.cs",
+      "accessCount": 19.60316717944033,
+      "lastAccessed": 1795526518473,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/FirstSearchLogic.cs",
+      "accessCount": 5.892087826835806,
+      "lastAccessed": 1795523766085,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Tests/EditMode/FirstSearchLogicTests.cs",
+      "accessCount": 6.888362239169524,
+      "lastAccessed": 1795523866610,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/ExperienceSettings.cs",
+      "accessCount": 2.2169991197536656,
+      "lastAccessed": 1795936920534,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Settings/ExperienceSettings.asset",
+      "accessCount": 2.973556881542072,
+      "lastAccessed": 1795523830875,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Tests/EditMode/StardustPathTests.cs",
+      "accessCount": 2.974647527137707,
+      "lastAccessed": 1795523542176,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1.4393410940039666,
+      "lastAccessed": 1795936762483,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/StarPathAnchorLogic.cs",
+      "accessCount": 1.9976050725558236,
+      "lastAccessed": 1795523290015,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/MeteorLogic.cs",
+      "accessCount": 2.994333962358115,
+      "lastAccessed": 1795523615000,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Audio/VoiceCuePlayer.cs",
+      "accessCount": 7.971419090495898,
+      "lastAccessed": 1795524139198,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/StickFigureIp.cs",
+      "accessCount": 5.895908582786513,
+      "lastAccessed": 1795526528584,
+      "type": "file"
+    },
+    {
+      "path": "docs/specs/2026-10-07-ar-attention-design.md",
+      "accessCount": 2.0726446436124744,
+      "lastAccessed": 1795936876237,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/M3SimScenario.cs",
+      "accessCount": 1.9956162150129002,
+      "lastAccessed": 1795523567708,
+      "type": "file"
+    },
+    {
+      "path": "Assets",
+      "accessCount": 1.9922675082865764,
+      "lastAccessed": 1795524001514,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Tests/EditMode/LevelFallbackTests.cs",
+      "accessCount": 1.9959408186303276,
+      "lastAccessed": 1795523545564,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Tests/EditMode/StarPathAnchorLogicTests.cs",
+      "accessCount": 1.9959921235611862,
+      "lastAccessed": 1795523539438,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/M3SimHarness.cs",
+      "accessCount": 3.9871688824602955,
+      "lastAccessed": 1795524058673,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Tests/EditMode/MeteorLogicTests.cs",
+      "accessCount": 1.9963590695974898,
+      "lastAccessed": 1795523534399,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/AttentionFlowLogic.cs",
+      "accessCount": 1.1453304588035935,
+      "lastAccessed": 1795936898202,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Tests/EditMode/AttentionFlowLogicTests.cs",
+      "accessCount": 4.991870424854435,
+      "lastAccessed": 1795523718861,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Audio/AudioCuePlayer.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795523400057,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/StardustPreview.cs",
+      "accessCount": 1.9999704775003293,
+      "lastAccessed": 1795523648800,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Core/ConversationGateLogic.cs",
+      "accessCount": 1.9976546303653262,
+      "lastAccessed": 1795523983971,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 1.0358949134493365,
+      "lastAccessed": 1795938544570,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Tests/EditMode/ConversationGateLogicTests.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795523979170,
+      "type": "file"
+    },
+    {
+      "path": "docs/specs/2026-10-25-voice-cue-map.md",
+      "accessCount": 1.10940856629631,
+      "lastAccessed": 1795936920852,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/SpriteExpressionController.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795526385362,
+      "type": "file"
+    },
+    {
+      "path": "docs/specs/2026-10-10-ip-3d-model-requirements.md",
+      "accessCount": 1,
+      "lastAccessed": 1795526385520,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/IpAnimatorBuilder.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795526390243,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/IpEffects.cs",
+      "accessCount": 7.113984254962282,
+      "lastAccessed": 1795789586648,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/IpEmoteBubble.cs",
+      "accessCount": 11.119945185542198,
+      "lastAccessed": 1795789423247,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Art/IP/face_cheer.png",
+      "accessCount": 1,
+      "lastAccessed": 1795526444895,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Art/IP/face_hum.png",
+      "accessCount": 1,
+      "lastAccessed": 1795526445014,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/IpPointAim.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795526504078,
+      "type": "file"
+    },
+    {
+      "path": "docs/specs/2026-11-24-ip-expression-keywords.md",
+      "accessCount": 1.45538022853177,
+      "lastAccessed": 1795936906130,
+      "type": "file"
+    },
+    {
+      "path": "docs/README.md",
+      "accessCount": 1.037207782687997,
+      "lastAccessed": 1795936863435,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Art/IP/face_point_call.png",
+      "accessCount": 1,
+      "lastAccessed": 1795789337391,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/FlipbookEffect.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795789389329,
+      "type": "file"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "accessCount": 1,
+      "lastAccessed": 1795936852990,
+      "type": "file"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "accessCount": 1,
+      "lastAccessed": 1795936853114,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts",
+      "accessCount": 3.999056858405491,
+      "lastAccessed": 1795936897615,
+      "type": "directory"
+    },
+    {
+      "path": "docs/assets-index.md",
+      "accessCount": 1,
+      "lastAccessed": 1795936863399,
+      "type": "file"
+    },
+    {
+      "path": "docs/measurements/2026-10-08-m2-device.md",
+      "accessCount": 1,
+      "lastAccessed": 1795936867443,
+      "type": "file"
+    },
+    {
+      "path": "docs/measurements/2026-10-10-m35-device.md",
+      "accessCount": 1,
+      "lastAccessed": 1795936867616,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Logging/SessionLogger.cs",
+      "accessCount": 1,
+      "lastAccessed": 1795936906190,
+      "type": "file"
+    },
+    {
+      "path": "tools/analyze_sessions.py",
+      "accessCount": 1,
+      "lastAccessed": 1795936967738,
+      "type": "file"
+    },
+    {
+      "path": "C:/Users/Administrator/Videos",
+      "accessCount": 1,
+      "lastAccessed": 1795938544308,
+      "type": "directory"
+    }
+  ],
+  "userDirectives": []
+}

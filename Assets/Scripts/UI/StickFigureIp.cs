@@ -53,15 +53,21 @@ public class StickFigureIp : MonoBehaviour
     float _alpha, _alphaTarget, _alphaVel;
     Color _tint = Color.white;
     bool _pointing;
+    Vector3 _pointTargetWorld;
+    bool _hasPointTarget;
 
     /// <summary>IPWorldView 每帧推送：动画状态（已去抖）/透明度/色调。
-    /// pointing=true 时右臂前伸指向老师（无 Animator 时的程序化回退）。</summary>
-    public void SetVisuals(IPWorldView.IPAnimState state, float alpha, Color tint, bool pointing = false)
+    /// pointing=true 时右臂指向 pointTargetWorld（无 Animator 时的程序化回退）；
+    /// 身体仍朝向孩子，只有右臂转向老师。</summary>
+    public void SetVisuals(IPWorldView.IPAnimState state, float alpha, Color tint,
+                           bool pointing = false, Vector3 pointTargetWorld = default)
     {
         _state = state;
         _alphaTarget = Mathf.Clamp01(alpha);
         _tint = tint;
         _pointing = pointing;
+        _hasPointTarget = pointing;
+        _pointTargetWorld = pointTargetWorld;
     }
 
     void Awake() => Build();
@@ -108,9 +114,25 @@ public class StickFigureIp : MonoBehaviour
         if (_shoulderL != null)
         {
             _shoulderL.localRotation = Quaternion.Euler(-_armFwd, 0f, -_armOutL);
-            // 指路：右臂前伸（身体已朝老师侧转）；与挥舞互斥
-            float pointFwd = _pointing ? 78f : 0f;
-            _shoulderR.localRotation = Quaternion.Euler(-(_armFwd + pointFwd), 0f, _armOutR);
+
+            // 右臂：不指路时恢复基础姿态；指路时身体仍面向孩子，只把右臂转向老师位置。
+            Quaternion rightWanted = Quaternion.Euler(-_armFwd, 0f, _armOutR);
+            if (_pointing && _hasPointTarget && _body != null && _shoulderR != null)
+            {
+                Vector3 dir = _body.InverseTransformDirection(
+                    (_pointTargetWorld - _shoulderR.position).normalized);
+                if (dir.sqrMagnitude > 1e-6f)
+                {
+                    dir.Normalize();
+                    // 老师位于身后时稍微抬高，避免手臂从躯干里穿过去
+                    if (Vector3.Dot(dir, Vector3.forward) < 0f)
+                        dir = (dir + Vector3.up * 0.25f).normalized;
+                    rightWanted = Quaternion.FromToRotation(Vector3.down, dir);
+                }
+            }
+            _shoulderR.localRotation = Quaternion.Slerp(_shoulderR.localRotation, rightWanted,
+                1f - Mathf.Exp(-dt / 0.10f));
+
             _hipL.localRotation = Quaternion.Euler(_legBack, 0f, -3f);
             _hipR.localRotation = Quaternion.Euler(_legBack, 0f, 3f);
         }

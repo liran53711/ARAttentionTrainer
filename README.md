@@ -244,6 +244,7 @@
 | 模型交付要求（给美术） | `docs/specs/2026-10-10-ip-3d-model-requirements.md` |
 | 扶耳倾听动作需求（给美术） | `docs/specs/2026-10-24-listen-animation-requirements.md` |
 | 精灵语音清单（按状态） | `docs/specs/2026-10-25-voice-cue-map.md` |
+| 精灵表情关键词/做图需求 | `docs/specs/2026-11-24-ip-expression-keywords.md` |
 | 动效素材需求（给美术） | `docs/specs/2026-10-20-flipbook-effects-requirements.md` |
 | 2026-10-24 真机问题与修复计划 | `docs/specs/2026-10-24-attention-guide-issues.md`、`docs/plans/2026-10-24-attention-guide-fixes.md` |
 | 里程碑计划与实测记录 | `docs/plans/`、`docs/measurements/` |

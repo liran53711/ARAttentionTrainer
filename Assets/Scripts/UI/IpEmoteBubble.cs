@@ -6,6 +6,7 @@
 //   · 生命周期：PopIn(弹性) → Loop(按情绪动画) → FloatOut(上飘淡出)
 //   一切动画程序化（弹性/挤压/摇曳/音符弧线），素材为设计贴图（泡泡/表情/音符）。
 //   Tick(now, dt) 架构——运行时 Update；预览脚本可驱动。
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -24,6 +25,11 @@ public class IpEmoteBubble : MonoBehaviour
     public Vector3 anchorLocal = new Vector3(0.21f, 0.17f, 0.03f);
     public float bubbleSize = 0.30f;
     public float faceSize = 0.22f;
+
+    [Header("完整表情泡泡（含气泡框+角色；优先于 bubble+face 两层）")]
+    [Tooltip("与 stickerKeywords 一一对应；有对应图时整张图作为泡泡显示，不再叠 bubble.png/face")]
+    public Material[] stickerMats;
+    public string[] stickerKeywords;
 
     [Header("动效（2026-10-20 重构接口）")]
     [Tooltip("优先使用序列帧动效（Resources/Effects/flipbooks/<kind>.png）；资源缺失时自动回退静态贴图")]
@@ -59,6 +65,12 @@ public class IpEmoteBubble : MonoBehaviour
     void Update() => Tick(Time.time, Time.deltaTime);
 
     Material _cheerInst, _humInst;
+    Material _defaultBubbleMat;              // 原始 bubble.png 材质（完整表情用完要还原）
+    readonly Dictionary<string, Material> _stickers = new Dictionary<string, Material>();
+    bool _usingFullSticker;
+
+    public bool IsPlaying => _phase != Phase.Hidden;
+    public string CurrentKind => _kind;
 
     void EnsureInit()
     {
@@ -68,6 +80,7 @@ public class IpEmoteBubble : MonoBehaviour
         _root = rootGO.transform;
 
         MakeQuad("Bubble", bubbleMat, _root, out _bubbleR);
+        _defaultBubbleMat = _bubbleR.sharedMaterial;
         MakeQuad("Face", cheerMat, _root, out _faceR);
         _cheerInst = _faceR.sharedMaterial;
         _humInst = humMat != null ? new Material(humMat) : _cheerInst;
@@ -78,7 +91,22 @@ public class IpEmoteBubble : MonoBehaviour
             MakeQuad("Spark" + i, starMat, _root, out _starR[i]);
             _stars[i] = _starR[i].transform;
         }
+        BuildStickerMap();
         SetAlpha(0f);
+    }
+
+    /// <summary>把 IpEffects 传入的“关键词 → 完整表情泡泡材质”建表。可重复调用。</summary>
+    void BuildStickerMap()
+    {
+        _stickers.Clear();
+        if (stickerMats == null || stickerKeywords == null) return;
+        int n = Mathf.Min(stickerMats.Length, stickerKeywords.Length);
+        for (int i = 0; i < n; i++)
+        {
+            var mat = stickerMats[i];
+            var key = stickerKeywords[i];
+            if (mat != null && !string.IsNullOrEmpty(key)) _stickers[key] = mat;
+        }
     }
 
     void MakeQuad(string name, Material mat, Transform parent, out MeshRenderer rend)
@@ -110,6 +138,7 @@ public class IpEmoteBubble : MonoBehaviour
     public void Play(string kind, float holdSec = 3.2f)
     {
         EnsureInit();
+        BuildStickerMap();
         _kind = kind;
         _phase = Phase.PopIn;
         _phaseT = 0f;
@@ -119,7 +148,21 @@ public class IpEmoteBubble : MonoBehaviour
         _nextNote = 0.25f;
         _nextBlink = 2.5f;
         _blinkT = 99f;
-        // 表情贴图切换（实例已缓存，不重复分配）
+
+        // 优先完整表情泡泡（一张图已含气泡框+角色）
+        _usingFullSticker = _stickers.TryGetValue(kind, out var sticker) && sticker != null;
+        if (_usingFullSticker)
+        {
+            if (_bubbleFlip != null) _bubbleFlip.Stop();
+            _bubbleR.sharedMaterial = sticker;
+            _faceR.enabled = false;
+            _usingFlipbook = false;
+            return;
+        }
+
+        _bubbleR.sharedMaterial = _defaultBubbleMat;
+        _faceR.enabled = true;
+        // 两层静态贴图：Cheer/Hum 表情 + bubble.png
         if (_kind == "Hum" && _humInst != null) _faceR.sharedMaterial = _humInst;
         else if (_cheerInst != null) _faceR.sharedMaterial = _cheerInst;
         // ★2026-10-20：优先序列帧动效（cheer/hum/curious），缺失则保持静态两层贴图
@@ -148,7 +191,7 @@ public class IpEmoteBubble : MonoBehaviour
     void SetAlpha(float a)
     {
         SetQuadAlpha(_bubbleR, a);
-        if (!_usingFlipbook) SetQuadAlpha(_faceR, a);
+        if (!_usingFlipbook && !_usingFullSticker) SetQuadAlpha(_faceR, a);
     }
 
     static void SetQuadAlpha(MeshRenderer r, float a)
@@ -206,7 +249,13 @@ public class IpEmoteBubble : MonoBehaviour
             {
                 _loopT += dt;
                 alpha = 1f;
-                switch (_kind)
+                if (_usingFullSticker)
+                {
+                    // 完整表情泡泡：整张图缓慢摇曳/呼吸，避免抢注意力
+                    tilt = Mathf.Sin(_loopT * 1.2f) * 3f;
+                    squashY = 1f + Mathf.Sin(_loopT * 2.4f) * 0.02f;
+                }
+                else switch (_kind)
                 {
                     case "Hum": // 哼歌：缓慢摇曳 + 呼吸
                         tilt = Mathf.Sin(_loopT * 1.6f) * 5f;
@@ -240,7 +289,7 @@ public class IpEmoteBubble : MonoBehaviour
         _root.rotation = _root.rotation * Quaternion.Euler(0f, 0f, tilt);
         _bubbleR.transform.localPosition = Vector3.zero;
         _bubbleR.transform.localScale = Vector3.one * bubbleSize;
-        if (!_usingFlipbook)
+        if (!_usingFlipbook && !_usingFullSticker)
         {
             _faceR.transform.localPosition = new Vector3(0f, -0.005f, -0.01f);
             _faceR.transform.localScale = Vector3.one * faceSize;
@@ -258,10 +307,10 @@ public class IpEmoteBubble : MonoBehaviour
             }
         }
         SetQuadAlpha(_bubbleR, alpha);
-        if (!_usingFlipbook) SetQuadAlpha(_faceR, alpha);
+        if (!_usingFlipbook && !_usingFullSticker) SetQuadAlpha(_faceR, alpha);
 
         // ── 星光迸发（Cheer）──
-        if (_kind != "Hum" && _phase == Phase.Loop)
+        if (!_usingFullSticker && _kind != "Hum" && _phase == Phase.Loop)
         {
             _nextStar -= dt;
             if (_nextStar <= 0f)
@@ -273,7 +322,8 @@ public class IpEmoteBubble : MonoBehaviour
         }
         for (int i = 0; i < 2; i++)
         {
-            if (_starT[i] > 0.45f || _starR[i] == null) { if (_starR[i] != null) _starR[i].enabled = false; continue; }
+            if (_usingFullSticker || _starT[i] > 0.45f || _starR[i] == null)
+            { if (_starR[i] != null) _starR[i].enabled = false; continue; }
             _starT[i] += dt;
             float k = Mathf.Clamp01(_starT[i] / 0.45f);
             float corner = i == 0 ? -1f : 1f;
@@ -283,7 +333,7 @@ public class IpEmoteBubble : MonoBehaviour
         }
 
         // ── 音符飘出（Hum）：从泡泡里飘出、上扬、消散 ──
-        if (_kind == "Hum" && _phase == Phase.Loop)
+        if (!_usingFullSticker && _kind == "Hum" && _phase == Phase.Loop)
         {
             _nextNote -= dt;
             if (_nextNote <= 0f)
@@ -297,7 +347,8 @@ public class IpEmoteBubble : MonoBehaviour
         }
         for (int i = 0; i < 2; i++)
         {
-            if (_noteT[i] > 1.4f || _noteR[i] == null) { if (_noteR[i] != null) _noteR[i].enabled = false; continue; }
+            if (_usingFullSticker || _noteT[i] > 1.4f || _noteR[i] == null)
+            { if (_noteR[i] != null) _noteR[i].enabled = false; continue; }
             _noteT[i] += dt;
             float k = Mathf.Clamp01(_noteT[i] / 1.4f);
             float side = i == 0 ? 1f : -1f;

@@ -846,7 +846,9 @@ public class M3DebugDriver : MonoBehaviour
                 ipWorldView.worldOverrideMaxSpeed = speed;
             }
             ipWorldView.pointing = guiding;
-            ipWorldView.faceTeacherBlend = guiding ? 1f : 0f;
+            // 2026-11-24 用户明确：指路时精灵要**面向孩子**，用手/手指指向老师，
+            // 而不是整个身体转向星路/老师。右臂指向由 IpPointAim / StickFigureIp 处理。
+            ipWorldView.faceTeacherBlend = 0f;
             ipWorldView.signpostMode = false;
             ipWorldView.companionMode = false;
             ipWorldView.sideHint = 1f;

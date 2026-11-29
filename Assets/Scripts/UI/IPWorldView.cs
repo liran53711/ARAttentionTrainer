@@ -110,6 +110,7 @@ public class IPWorldView : MonoBehaviour
     StickFigureIp _stick;
     IpEffects _fx;                      // 精灵特效系统（柔光/粒子/微动画）
     SpriteExpressionController _expr;   // CH_Sprite 表情适配器（有则驱动）
+    IpPointAim _pointAim;               // CH_Sprite 右臂指向老师（面向孩子时）
     string _exprCurrent = "";
     bool _stickChecked;
 
@@ -597,7 +598,15 @@ public class IPWorldView : MonoBehaviour
             float modelScale = baseWorldSize * scale / Mathf.Max(0.01f, modelNativeHeight) * fade * danceScale;
             mt.localScale = Vector3.one * Mathf.Max(modelScale, 0.01f);
 
-            if (_stick != null) _stick.SetVisuals(visual, alpha, tint, pointing); // 火柴人：姿态+透明度+指路手势
+            // 面向孩子时，右臂程序化指向老师（正式模型）；火柴人回退在 StickFigureIp 内处理。
+            if (_pointAim != null)
+            {
+                _pointAim.active = pointing && _hasTeacherPos;
+                if (_pointAim.active) _pointAim.targetWorld = _teacherPos;
+            }
+
+            Vector3 pointTarget = pointing && _hasTeacherPos ? _teacherPos : default;
+            if (_stick != null) _stick.SetVisuals(visual, alpha, tint, pointing, pointTarget); // 火柴人：姿态+透明度+指路手势
             DriveAnimator(visual);
 
             // "找老师"指向手势：周期触发 Point（2026-10-25：2.8s → 2.2s，指向更明显）
@@ -631,6 +640,10 @@ public class IPWorldView : MonoBehaviour
         _stick = model3D.GetComponentInChildren<StickFigureIp>(true);
         _expr = model3D.GetComponentInChildren<SpriteExpressionController>(true);
         _fx = model3D.GetComponentInChildren<IpEffects>(true);
+
+        // 正式 CH_Sprite 模型：程序化右臂指向（自带 Point 动画只朝模型正前方）。
+        _pointAim = model3D.GetComponentInChildren<IpPointAim>(true);
+        if (_pointAim == null) _pointAim = model3D.AddComponent<IpPointAim>();
     }
 
     /// <summary>视觉状态去抖：引导↔陪伴需持续 0.18s 才切换（注视抽动不致姿势乱闪）；瞬时态（登场/反馈/探头/隐藏）放行。</summary>

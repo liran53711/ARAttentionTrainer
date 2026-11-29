@@ -177,7 +177,29 @@ public static class DeviceSceneCreator
         ipWorld.modelNativeHeight = 0.3593f; // 实测身高（IpModelValidator）：0.35±0.01 内；FBX 无需改尺寸
         ipWorld.animator = modelGO.GetComponentInChildren<Animator>(); // 动画参数（Guiding/Companion/Appear/Feedback/Peek）由 IPWorldView 驱动
         var ipFx = modelGO.GetComponent<IpEffects>();
-        if (ipFx != null) ipFx.eye = rig.centerEyeAnchor; // 特效朝向以观察者为参照
+        if (ipFx != null)
+        {
+            ipFx.eye = rig.centerEyeAnchor; // 特效朝向以观察者为参照
+
+            // 完整表情泡泡（2026-11-27 美术交付的 15 张，含气泡框+角色）
+            string[] bubbleKeywords =
+            {
+                "search_curious", "search_hopeful", "found_joy",
+                "attentive_smile", "attentive_soft", "listen_ear",
+                "point_call", "point_encourage", "proud",
+                "idle_smile", "star_awe", "surprised_spot",
+                "wink", "laugh", "blink",
+            };
+            var bubbleMats = new Material[bubbleKeywords.Length];
+            for (int i = 0; i < bubbleKeywords.Length; i++)
+            {
+                bubbleMats[i] = EnsureTexturedMat(
+                    $"Assets/Materials/Emote_{bubbleKeywords[i]}.mat",
+                    $"Assets/Art/IP/face_{bubbleKeywords[i]}.png");
+            }
+            ipFx.stickerKeywords = bubbleKeywords;
+            ipFx.stickerMats = bubbleMats;
+        }
 
         // ── 10.95) 引导"路"（2026-10-12 v3；PPT 第10页：视线离开 → 精灵当路标 + 地板箭头铺向老师）──
         // 世界空间物体（不再是相机贴片）：贴地 + 真实透视 = 空间感

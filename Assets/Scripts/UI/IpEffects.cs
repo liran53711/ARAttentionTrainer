@@ -25,6 +25,10 @@ public class IpEffects : MonoBehaviour
     [Header("情绪泡泡素材（场景/预览注入）")]
     public Material bubbleMat, cheerMat, humMat, noteMat;
 
+    [Header("完整表情泡泡（关键词 → 材质，由 DeviceSceneCreator 注入）")]
+    public string[] stickerKeywords;
+    public Material[] stickerMats;
+
     [Header("尺寸/节奏")]
     public float haloSize = 0.85f;
     public float ringStartSize = 0.3f, ringEndSize = 1.15f, ringDuration = 0.95f;
@@ -142,6 +146,8 @@ public class IpEffects : MonoBehaviour
         _bubble.noteMat = noteMat;
         _bubble.starMat = starMat;
         _bubble.eye = eye;
+        _bubble.stickerKeywords = stickerKeywords;
+        _bubble.stickerMats = stickerMats;
     }
 
     static Mesh _quad;
@@ -198,9 +204,38 @@ public class IpEffects : MonoBehaviour
         if (Application.isPlaying) _dust.Play();
     }
 
+    /// <summary>完整表情泡泡：同一关键词正在播就不重开；新关键词直接替换。</summary>
+    void PlaySticker(string kind, float holdSec)
+    {
+        EnsureBubble();
+        if (_bubble == null) return;
+        if (_bubble.IsPlaying && _bubble.CurrentKind == kind) return;
+        _bubble.Play(kind, holdSec);
+    }
+
     /// <summary>状态切换（由 IPWorldView 驱动）。</summary>
     public void SetMood(IPWorldView.IPAnimState s)
     {
+        // 2D 表情泡泡：按视觉状态切图（完整贴图含气泡框+角色；资源缺失自动回退旧两层）。
+        // 找到老师/奖励/指路这类“关键表情”正在播时，不让随后的 Attentive/Listening
+        // 立刻把它覆盖掉（否则 found_joy 只闪 0.2s）。
+        bool keyBubblePlaying = _bubble != null && _bubble.IsPlaying &&
+            (_bubble.CurrentKind == "found_joy" ||
+             _bubble.CurrentKind == "star_awe" ||
+             _bubble.CurrentKind == "point_call");
+        bool quietState = s == IPWorldView.IPAnimState.Attentive || s == IPWorldView.IPAnimState.Listening;
+        if (!(quietState && keyBubblePlaying))
+        {
+            switch (s)
+            {
+                case IPWorldView.IPAnimState.Search:     PlaySticker("search_curious", 3.2f); break;
+                case IPWorldView.IPAnimState.Guiding:    PlaySticker("point_call", 3.8f); break;
+                case IPWorldView.IPAnimState.Attentive:  PlaySticker("attentive_smile", 2.8f); break;
+                case IPWorldView.IPAnimState.Listening:  PlaySticker("listen_ear", 2.8f); break;
+                case IPWorldView.IPAnimState.Peek:       PlaySticker("search_curious", 2.2f); break;
+            }
+        }
+
         // 注视/倾听态复用陪伴情绪（柔光/萤火虫），不触发任何挥手或自主动作
         if (s == IPWorldView.IPAnimState.Attentive || s == IPWorldView.IPAnimState.Listening)
             s = IPWorldView.IPAnimState.Companion;
@@ -209,11 +244,6 @@ public class IpEffects : MonoBehaviour
         _mood = s;
         _moodT = 0f;
         if (prev == IPWorldView.IPAnimState.Companion) _compT = 0f;
-        if (s == IPWorldView.IPAnimState.Peek)   // 探头 → 好奇泡泡
-        {
-            EnsureBubble();
-            _bubble.Play("Curious", 2.2f);
-        }
     }
 
     /// <summary>一次性脉冲：Lock（锁定）/ Achieve（注视达成）/ Feedback（正反馈，金色）/ ReGuide / Celebrate（跳舞庆典，大爆发）。</summary>
@@ -244,16 +274,14 @@ public class IpEffects : MonoBehaviour
             case "Appear":   EmitDust(18, -0.6f, new Color(0.9f, 0.82f, 1f, 0.5f)); break; // 聚拢：向下
             case "Lock":
                 EmitDust(10, 0.25f, new Color(0.9f, 0.85f, 1f, 0.5f));
-                EnsureBubble();
-                _bubble.Play("Cheer", 3.4f);   // "找到老师！"→ 欢呼泡泡（用户定调）
+                PlaySticker("found_joy", 3.4f);   // "找到老师！"
                 break;
             case "Achieve":  EmitDust(14, 0.35f, new Color(0.92f, 0.86f, 1f, 0.55f)); break;
             case "Feedback": EmitDust(30, 0.55f, new Color(1f, 0.92f, 0.6f, 0.6f)); break; // 金色星尘
             case "ReGuide":  EmitDust(10, 0.3f, new Color(0.9f, 0.85f, 1f, 0.5f)); break;
-            case "Celebrate": // 跳舞庆典（2026-10-13）：大簇金色星尘 + 欢呼泡泡
+            case "Celebrate": // 跳舞庆典（2026-10-13）：大簇金色星尘 + 星星惊叹泡泡
                 EmitDust(60, 0.85f, new Color(1f, 0.94f, 0.65f, 0.65f));
-                EnsureBubble();
-                _bubble.Play("Cheer", 4.0f);
+                PlaySticker("star_awe", 4.0f);
                 break;
         }
     }
@@ -402,8 +430,7 @@ public class IpEffects : MonoBehaviour
         if (_mood == IPWorldView.IPAnimState.Companion && _compT > 8f && now >= _nextHum)
         {
             _nextHum = now + Random.Range(14f, 22f);
-            EnsureBubble();
-            _bubble.Play("Hum", 4.5f);   // 愉快哼歌（用户定调）
+            PlaySticker("idle_smile", 4.5f);   // 陪伴时的温和微笑
         }
 
         // ── 星尘持续发射（飞行拖尾 / 待机轻尘）──

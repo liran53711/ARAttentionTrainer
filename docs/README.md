@@ -11,6 +11,7 @@
 | `specs/2026-10-10-ip-3d-model-requirements.md` | 精灵 3D 模型的交付要求（格式/动画/表情规范） | 美术 |
 | `specs/2026-10-24-listen-animation-requirements.md` | 精灵新动作 `Listen`（扶耳倾听）制作需求（v9） | 美术 |
 | `specs/2026-10-25-voice-cue-map.md` | **精灵语音清单（按交互状态）**：每个状态会说什么、优先级、门控行为 | 产品/内容/开发 |
+| `specs/2026-11-24-ip-expression-keywords.md` | **小精灵表情关键词/做图需求**：各状态要哪些 2D 表情、文件命名、画法规格 | 美术/产品 |
 | `measurements/2026-11-03-seg-video-test.md` | SelfieSeg 测试视频分割结果 + 误检处理方案 | 开发/测试 |
 | `specs/2026-10-20-flipbook-effects-requirements.md` | **表情泡泡/光效动效资源需求**（序列帧规格 + 文件放置位置） | 美术必读 |
 | `plans/` | 里程碑实施计划：每个阶段做什么、做到什么算完成 | 开发 |

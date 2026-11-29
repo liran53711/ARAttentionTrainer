@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "cursor": 2,
+  "tickets": [
+    {
+      "sessionId": "546d7eb5-0b6f-48f9-8f7a-3481535938f8",
+      "attempts": 0,
+      "retryAt": "2026-11-27T14:16:08.211Z",
+      "acknowledgedAt": "2026-11-27T14:16:42.923Z"
+    },
+    {
+      "sessionId": "bc098d25-59fe-4af2-8bef-01318a4fc696",
+      "attempts": 0,
+      "retryAt": "2026-11-29T07:16:30.232Z",
+      "acknowledgedAt": "2026-11-29T07:17:04.580Z"
+    },
+    {
+      "sessionId": "028ab989-26e3-463e-a5ad-2b562dc69b1e",
+      "attempts": 0,
+      "retryAt": "2026-11-29T07:16:37.701Z",
+      "acknowledgedAt": "2026-11-29T07:17:11.902Z"
+    }
+  ]
+}
