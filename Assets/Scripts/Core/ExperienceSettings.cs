@@ -77,12 +77,12 @@ public class ExperienceSettings : ScriptableObject
     [Tooltip("已废弃：开场不再用假讲话驱动引导；保留字段仅为旧配置兼容")]
     public float startupAttractionSeconds = 25f;
 
-    [Header("首寻 3D 漫游（第一次找到老师前，2026-11-24 用户定调）")]
-    [Tooltip("开启：首次锁定老师前，精灵先在视野中央出现，再在正前方缓慢游走 + 空间语音吸引注意力")]
+    [Header("首寻 3D 漫游（第一次找到老师前，2026-12-01 停停飞飞）")]
+    [Tooltip("开启：首次锁定老师前，精灵先在视野中央出现，再在正前方「停停飞飞」+ 空间语音吸引注意力")]
     public bool firstSearchEnabled = true;
 
-    [Tooltip("漫游速度（米/秒）——2026-11-24 从 1.4 降到 0.5：缓慢游走")]
-    public float firstSearchMoveSpeed = 0.5f;
+    [Tooltip("飞扑段速度（米/秒）——停停飞飞里\"飞\"的那一下；2026-12-01 由匀速 0.5 改为飞扑 1.5")]
+    public float firstSearchMoveSpeed = 1.5f;
 
     [Tooltip("正前方游走半径（米；0.8~1.2 比较合适，太远画面里太小；会按 MRUK 房间边界自动夹紧）")]
     public float firstSearchRadius = 1.0f;
@@ -90,11 +90,20 @@ public class ExperienceSettings : ScriptableObject
     [Tooltip("无房间数据时用于估算地板高度的眼高（坐姿约1.1~1.2m；站姿约1.5~1.7m）")]
     public float firstSearchEyeHeight = 1.2f;
 
-    [Tooltip("每个路径点停留时长（秒）——2026-11-24 从 0.4 增到 0.6，游走更缓")]
-    public float firstSearchHoldSeconds = 0.6f;
+    [Tooltip("每个路径点停顿的基准时长（秒）；实际每段为 0.9~1.8 倍随机（停得久、飞得短 = 灵动）")]
+    public float firstSearchHoldSeconds = 1.0f;
 
-    [Tooltip("搜索语音间隔（秒）")]
-    public float firstSearchVoiceInterval = 4f;
+    [Tooltip("漫游语音兜底间隔（秒）——没飞扑时每这么久补一句；飞扑本身每次都会触发语音")]
+    public float firstSearchVoiceInterval = 10f;
+
+    [Tooltip("漫游表情轮换间隔（秒）——此外飞回视野中心到达时会额外触发一次表情")]
+    public float firstSearchExpressionInterval = 15f;
+
+    [Tooltip("精灵偏离视野中心超过这个角度（度）→ 判定\"视野移开\"，先飞回视野中心再重新漫游")]
+    public float firstSearchRecenterEnterDegrees = 30f;
+
+    [Tooltip("飞回视野中心后，偏角小于这个值（度）视为到达，重新开始漫游")]
+    public float firstSearchRecenterExitDegrees = 10f;
 
     [Header("人脸居中奖励（2026-10-13 用户定调：精准人脸检测→居中保持→跳舞庆典）")]
     [Tooltip("BlazeFace 人脸检测模型（Assets/Models/blazeface_face.onnx）")]
@@ -169,6 +178,9 @@ public class ExperienceSettings : ScriptableObject
 
     [Tooltip("星尘路径开关（未注视时地面指向老师的流光带）")]
     public bool stardustPathEnabled = true;
+
+    [Tooltip("星路显示：老师检测连续丢失这么久（秒）才显示——防注视时因短暂漏检闪现；2026-12-01 定 3s")]
+    public float stardustPathTeacherLostSeconds = 3f;
 
     public static readonly string[] LevelNames = { "强", "中", "弱" };
     public string CurrentLevelName => LevelNames[Mathf.Clamp(interventionLevel, 0, 2)];

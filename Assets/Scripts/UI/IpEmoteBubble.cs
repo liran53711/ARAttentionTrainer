@@ -10,6 +10,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+// 执行顺序放到 IPWorldView（默认 0）之后：泡泡用本帧最终的精灵位置，和精灵刚性同步。
+[DefaultExecutionOrder(200)]
 public class IpEmoteBubble : MonoBehaviour
 {
     [Header("材质（场景/预览注入）")]
@@ -21,8 +23,9 @@ public class IpEmoteBubble : MonoBehaviour
     public Transform eye;
 
     [Header("摆放")]
-    [Tooltip("相对精灵的锚点（右上——泡泡尾巴指向精灵）")]
-    public Vector3 anchorLocal = new Vector3(0.21f, 0.17f, 0.03f);
+    [Tooltip("相对精灵的锚点（观察者视线局部系：+x 右、+y 上、+z 朝向孩子/近端）——" +
+             "2026-12-01 用户定调：泡泡固定在精灵正面右上角，随精灵刚性移动")]
+    public Vector3 anchorLocal = new Vector3(0.27f, 0.21f, 0.04f);
     public float bubbleSize = 0.30f;
     public float faceSize = 0.22f;
 
@@ -62,7 +65,7 @@ public class IpEmoteBubble : MonoBehaviour
 
     // 注意：不作 Awake 自动初始化——本组件由 IpEffects.EnsureBubble() 运行时 AddComponent
     // 后才注入材质，Awake 时字段还是 null 会建出"无贴图白板"（2026-10-12 实测"泡泡一片空白"的根因）。
-    void Update() => Tick(Time.time, Time.deltaTime);
+    void LateUpdate() => Tick(Time.time, Time.deltaTime);
 
     Material _cheerInst, _humInst;
     Material _defaultBubbleMat;              // 原始 bubble.png 材质（完整表情用完要还原）
@@ -225,8 +228,13 @@ public class IpEmoteBubble : MonoBehaviour
         _phaseT += dt;
 
         // ── 根摆放：精灵锚点 + 朝向观察者 ──
+        // ★2026-12-01：偏移改为**观察者视线局部系**（右/上/朝向孩子），随精灵刚性移动。
+        //   旧实现是世界系固定偏移：精灵转向/移动时泡泡会漂到脸前，遮住表情。
         Vector3 eyePos = eye != null ? eye.position : (Camera.main != null ? Camera.main.transform.position : transform.position + Vector3.up);
-        Vector3 anchor = transform.position + anchorLocal;
+        Quaternion eyeRot = eye != null ? eye.rotation
+                          : (Camera.main != null ? Camera.main.transform.rotation : Quaternion.identity);
+        Vector3 anchor = transform.position
+                       + eyeRot * new Vector3(anchorLocal.x, anchorLocal.y, -anchorLocal.z);
         _root.position = anchor;
         _root.rotation = Quaternion.LookRotation(_root.position - eyePos, Vector3.up);
 

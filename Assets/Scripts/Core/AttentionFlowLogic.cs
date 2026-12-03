@@ -55,7 +55,8 @@ public class AttentionFlowLogic
     /// <summary>孩子是否已经真正看过老师（星路的前置门：没看过就不指路）。</summary>
     public bool HasEverLookedAtTeacher { get; private set; }
 
-    /// <summary>当前是否应该显示星路（= GuidingBack）。</summary>
+    /// <summary>指路阶段（GuidingBack）。注意：2026-12-01 起星路的实际显示不再只看状态，
+    /// 驱动层按"老师锚点已建 + 老师检测丢失 ≥3s"判定（见 M3DebugDriver.Tick）。</summary>
     public bool PathWanted => State == AttentionState.GuidingBack;
 
     readonly float _teacherFoundConfirmSec;

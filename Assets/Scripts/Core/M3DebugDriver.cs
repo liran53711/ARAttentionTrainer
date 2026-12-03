@@ -85,12 +85,15 @@ public class M3DebugDriver : MonoBehaviour
 
     // 首寻
     bool _searchActive;
+    bool _searchRecentering;
     float _searchDiagT;
     Vector3 _searchTarget;
+    // 2026-12-01 用户定调：首寻台词要丰富——把项目里所有"找老师"语境的台词都纳入轮换。
     static readonly VoiceCue[] SearchVoiceOrder =
     {
         VoiceCue.SearchStart, VoiceCue.SearchLook, VoiceCue.SearchHere,
-        VoiceCue.SearchAgain, VoiceCue.SearchWhere
+        VoiceCue.SearchAgain, VoiceCue.SearchWhere,
+        VoiceCue.Start, VoiceCue.Confused,
     };
 
     // 精灵动画状态（顺序必须与 IPWorldView.IPAnimState 一一对应）
@@ -116,6 +119,8 @@ public class M3DebugDriver : MonoBehaviour
     float _fpsSmooth = 60f;
     float _flowDiagT;
     bool _prevPathShow;
+    float _teacherLostT;           // 老师检测连续丢失时长——星路显示条件（≥3s）
+    bool _wantPathNow;             // 本帧星路实际显示状态（诊断/探针用）
     bool _teacherDetectedThisFrame;
     static readonly List<DetectionResult> EmptyDetections = new List<DetectionResult>();
 
@@ -134,7 +139,7 @@ public class M3DebugDriver : MonoBehaviour
     public float NowProbe => _now;
     public int StarProbe => _flow != null ? _flow.LitStars : 0;
     public int FlowStateProbe => (int)State;
-    public bool PathVisibleProbe => stardustPath != null ? stardustPath.IsOn : (_flow != null && _flow.PathWanted);
+    public bool PathVisibleProbe => stardustPath != null ? stardustPath.IsOn : _wantPathNow;
     public bool TeacherAnchorProbe => _flow != null && _flow.HasTeacherAnchor;
     public bool LookingProbe => _lookingNow;
     public bool SpeakingProbe => _speaking;
@@ -426,10 +431,16 @@ public class M3DebugDriver : MonoBehaviour
         if (_flow.State == AttentionState.GuidingBack) TryPlayFindVoice();
         else _findVoicePending = false;
 
-        // ── 星路：只在 GuidingBack 打开；老师锚点由流程维护 ──
+        // ── 星路（含中心连线）：2026-12-01 用户定调的新显示逻辑 ──
+        //   显示条件 = 老师锚点已构建 且 **视野内丢失老师检测 ≥ 3 秒**（鲁棒版）。
+        //   之前用"画面无任何 YOLO 人体"会被旁人/漏检来回翻动 → 注视时星路闪现；
+        //   现在只看"老师本人"的可靠检测信号，并用更长的丢失时长兜住短暂漏检。
         if (_flow.HasTeacherAnchor) stardustPath?.SetTeacherAnchor(_flow.TeacherAnchor);
+        if (teacherDetected) _teacherLostT = 0f; else _teacherLostT += dt;
+        float teacherLostNeed = settings != null ? settings.stardustPathTeacherLostSeconds : 3f;
         bool pathOn = settings == null || settings.stardustPathEnabled;
-        bool wantPath = _flow.PathWanted && pathOn;
+        bool wantPath = pathOn && _flow.HasTeacherAnchor && _teacherLostT >= Mathf.Max(0.2f, teacherLostNeed);
+        _wantPathNow = wantPath;
         stardustPath?.SetOn(wantPath);
         stardustPath?.Tick(_now, dt);
         if (wantPath != _prevPathShow)
@@ -592,15 +603,19 @@ public class M3DebugDriver : MonoBehaviour
             float fallbackEyeH = settings != null ? settings.firstSearchEyeHeight : 1.2f;
             Vector3 eyePos = transform.position + Vector3.up * fallbackEyeH;
             Quaternion eyeRot = transform.rotation;
-            if (hasFrame)
-            {
-                eyePos = startFrame.cameraPose.position;
-                eyeRot = startFrame.cameraPose.rotation;
-            }
-            else if (eye != null && eye.position.y > 0.5f)
+            // ★2026-12-01 用户实测定调：首寻起点/漫游带之前"太靠下"。
+            //   根因：之前优先用 startFrame.cameraPose（头显前脸的 PCA 物理相机位姿，
+            //   光轴略偏下），沿它 forward 放精灵会整体偏低。改为优先用**眼位**
+            //   （centerEyeAnchor = 用户真正看到的视野中心），相机位姿只做兜底。
+            if (eye != null && eye.position.y > 0.5f)
             {
                 eyePos = eye.position;
                 eyeRot = eye.rotation;
+            }
+            else if (hasFrame)
+            {
+                eyePos = startFrame.cameraPose.position;
+                eyeRot = startFrame.cameraPose.rotation;
             }
             else if (Camera.main != null)
             {
@@ -616,12 +631,16 @@ public class M3DebugDriver : MonoBehaviour
                 room = new Bounds(new Vector3(eyePos.x, floorY + 1.5f, eyePos.z), new Vector3(8f, 3f, 8f));
 
             _firstSearch = new FirstSearchLogic(
-                settings != null ? settings.firstSearchMoveSpeed : 0.5f,
+                settings != null ? settings.firstSearchMoveSpeed : 1.5f,
                 settings != null ? settings.firstSearchRadius : 1.0f,
-                settings != null ? settings.firstSearchHoldSeconds : 0.6f,
-                settings != null ? settings.firstSearchVoiceInterval : 4f);
+                settings != null ? settings.firstSearchHoldSeconds : 1.0f,
+                settings != null ? settings.firstSearchVoiceInterval : 10f,
+                settings != null ? settings.firstSearchExpressionInterval : 15f,
+                settings != null ? settings.firstSearchRecenterEnterDegrees : 30f,
+                settings != null ? settings.firstSearchRecenterExitDegrees : 10f);
             _firstSearch.Begin(eyePos, eyeRot * Vector3.forward, floorY, room);
             _searchActive = true;
+            _searchRecentering = false;
             _searchTarget = _firstSearch.CurrentTarget;
             _searchDiagT = 0f;
             _ipAnim = IpAnim.Search;
@@ -635,21 +654,38 @@ public class M3DebugDriver : MonoBehaviour
                       $"半径={settings?.firstSearchRadius:F1}m 语音间隔={settings?.firstSearchVoiceInterval:F1}s");
         }
 
-        var res = _firstSearch.Tick(dt);
+        // 每帧把**当前**眼位喂给漫游（v3：路径相对当前视野，而不是开始那一刻的世界坐标）；
+        // 同时喂精灵当前渲染位置，用于"视野移开 → 飞回中心再重开漫游"的判定。
+        float liveEyeH = settings != null ? settings.firstSearchEyeHeight : 1.2f;
+        bool eyeOk = eye != null && eye.position.y > 0.5f;
+        Vector3 viewPos = eyeOk ? eye.position : transform.position + Vector3.up * liveEyeH;
+        Quaternion viewRot = eyeOk ? eye.rotation : transform.rotation;
+        Vector3 spritePos = ipWorldView != null ? ipWorldView.CurrentWorldPos : viewPos + viewRot * Vector3.forward;
+        bool spriteValid = ipWorldView != null && ipWorldView.HasRenderPos;
+
+        var res = _firstSearch.Tick(dt, viewPos, viewRot, spritePos, spriteValid);
         _searchTarget = res.target;
+        _searchRecentering = res.recentering;
         if (res.voiceDue)
         {
-            var cue = SearchVoiceOrder[Mathf.Clamp(res.voiceSlot, 0, SearchVoiceOrder.Length - 1)];
+            int slot = ((res.voiceSerial % SearchVoiceOrder.Length) + SearchVoiceOrder.Length) % SearchVoiceOrder.Length;
+            var cue = SearchVoiceOrder[slot];
             PlayVoice(cue, VoicePriority.Ambient);
             Signal("Search", "Voice");
             Debug.Log($"[Search] 语音 {cue}（第 {_firstSearch.VoiceCount} 句）");
+        }
+        if (res.expressionDue)
+        {
+            ipWorldView?.PlayRoamExpression(res.expressionSerial);
+            Signal("Search", "Expression");
         }
         _searchDiagT += dt;
         if (_searchDiagT >= 2f)
         {
             _searchDiagT = 0f;
             Debug.Log($"[Search] 漫游中：目标={res.target.ToString("F2")} " +
-                      $"t={_firstSearch.Elapsed:F1}s 语音={_firstSearch.VoiceCount}");
+                      $"t={_firstSearch.Elapsed:F1}s 语音={_firstSearch.VoiceCount} 表情={_firstSearch.ExpressionCount} " +
+                      $"回中={res.recentering}");
         }
     }
 
@@ -761,6 +797,21 @@ public class M3DebugDriver : MonoBehaviour
         return _smoothTarget;
     }
 
+    /// <summary>老师人体框右上角外侧的精灵视口位置（2026-12-01 用户定调：精灵不挡老师）。
+    /// 精灵世界尺寸 ≈0.46m，按人体身高 1.7m 折算 ≈0.27×人框高；归一化 x 再乘画面高宽比
+    /// （1280×960 ≈0.75），得到精灵在画面里的半宽/半高，把中心放到框右上角外侧。</summary>
+    static Vector2 TeacherBoxTopRightViewPos(TargetSnapshot s)
+    {
+        Rect b = s.box01;
+        float h = Mathf.Clamp(s.boxHeight01, 0.05f, 1.2f);
+        float halfW = 0.27f * h * 0.75f * 0.5f;
+        float halfH = 0.27f * h * 0.5f;
+        var p = new Vector2(b.xMax + halfW + 0.015f, b.yMin - halfH + 0.02f);
+        p.x = Mathf.Clamp(p.x, 0.10f, 0.94f);
+        p.y = Mathf.Clamp(p.y, 0.08f, 0.92f);
+        return p;
+    }
+
     // ─────────────────────────────────────────────────────────────
     // 精灵视觉（位置/动作/透明度）
     // ─────────────────────────────────────────────────────────────
@@ -777,11 +828,29 @@ public class M3DebugDriver : MonoBehaviour
         Vector2 teacherPointRaw = TeacherViewportPoint(snapshot); // 老师锚点用原始点（准）
         Vector2 teacherPoint = SmoothTarget(snapshot, dt);        // 精灵视口位置用平滑点（稳）
         Vector2 viewPos;
-        if (searching) viewPos = new Vector2(0.5f, 0.45f);
+        Vector2 anchor01; // IPWorldView 3D 锚定用的视口点
+        if (searching)
+        {
+            viewPos = new Vector2(0.5f, 0.45f);
+            anchor01 = viewPos;
+        }
         else if (guiding)
+        {
             viewPos = ipWorldView != null ? ipWorldView.TeacherViewportHint() : teacherPoint;
+            anchor01 = teacherPoint;
+        }
+        else if (snapshot.valid)
+        {
+            // ★2026-12-01 用户定调：看到老师时精灵不能挡住老师 →
+            //   精灵贴到老师**人体检测框的右上角外侧**（按框高估算自身半宽/半高，避免压住脸/身体）。
+            viewPos = TeacherBoxTopRightViewPos(snapshot);
+            anchor01 = viewPos;
+        }
         else
+        {
             viewPos = teacherPoint + new Vector2(SideOffset(), -0.02f);
+            anchor01 = viewPos;
+        }
         float k = 1f - Mathf.Exp(-dt / 0.12f);
         _ipPos = Vector2.Lerp(_ipPos, viewPos, k);
         _ipPos = new Vector2(Mathf.Clamp(_ipPos.x, 0.08f, 0.92f),
@@ -824,7 +893,11 @@ public class M3DebugDriver : MonoBehaviour
             {
                 worldOverride = true;
                 worldPos = _searchTarget;
-                speed = settings != null ? settings.firstSearchMoveSpeed : 0.5f;
+                // 停停飞飞（2026-12-01）：firstSearchMoveSpeed = 飞扑段巡航速度。
+                // 路径目标本身用 smoothstep 起落（峰值≈1.5×巡航），跟随限速留 1.6 倍余量，
+                // 否则 SmoothDamp 会把短促飞扑又抹成匀速慢飘；回中段再放宽，保证快速飞回视野中心。
+                float flySpeed = settings != null ? settings.firstSearchMoveSpeed : 1.5f;
+                speed = flySpeed * (_searchRecentering ? 2.4f : 1.6f);
             }
             else if (guiding)
             {
@@ -861,8 +934,9 @@ public class M3DebugDriver : MonoBehaviour
             ipWorldView.refreshTeacherAnchor = faceBatchAnchor;
             ipWorldView.targetX01 = teacherPointRaw.x;
             ipWorldView.targetY01 = teacherPointRaw.y;
-            ipWorldView.x01 = Mathf.Clamp01(teacherPoint.x + SideOffset());
-            ipWorldView.y01 = Mathf.Clamp01(teacherPoint.y - 0.02f);
+            // 精灵位置：看到老师时=人体框右上角外侧；其余沿用原视口点
+            ipWorldView.x01 = Mathf.Clamp01(anchor01.x);
+            ipWorldView.y01 = Mathf.Clamp01(anchor01.y);
             if (snapshot.valid) ipWorldView.height01 = snapshot.boxHeight01;
             ipWorldView.visible = _ipAlphaSmooth > 0.01f;
             ipWorldView.alpha = _ipAlphaSmooth;
@@ -896,7 +970,8 @@ public class M3DebugDriver : MonoBehaviour
         }
     }
 
-    bool wantPathNow() => _flow != null && _flow.PathWanted;
+    // 星路实际显示状态（= 锚点就绪 + 0.3s 内画面无人 + 开关打开；见 Tick 里的显示逻辑）
+    bool wantPathNow() => _wantPathNow;
     float SideOffset() => settings != null ? Mathf.Clamp(settings.spriteSideOffset01, 0f, 0.3f) : 0.06f;
 
     // ─────────────────────────────────────────────────────────────
@@ -910,7 +985,7 @@ public class M3DebugDriver : MonoBehaviour
         Debug.Log($"[Flow] {State} | 看={_lookingNow} 讲={_speaking} 老师={(snapshot.valid ? "在" : "无")} " +
                   $"锚={(_flow.HasTeacherAnchor ? _flow.TeacherAnchor.ToString("F2") : "无")} " +
                   $"星={_flow.LitStars}/{_flow.StarsPerRing}({_flow.StarProgress01:P0}) " +
-                  $"轮={_flow.CompletedRounds + 1} 路={(_flow.PathWanted ? "开" : "关")} | " +
+                  $"轮={_flow.CompletedRounds + 1} 路={(wantPathNow() ? "开" : "关")} | " +
                   $"眼={(eye != null ? eye.position.ToString("F2") : "--")}");
         if (stardustPath != null && stardustPath.IsOn)
         {
@@ -1033,6 +1108,8 @@ public class M3DebugDriver : MonoBehaviour
 
         _celebrating = false;
         _prevPathShow = false;
+        _teacherLostT = 0f;
+        _wantPathNow = false;
         _flowDiagT = 0f;
 
         if (ipWorldView != null)

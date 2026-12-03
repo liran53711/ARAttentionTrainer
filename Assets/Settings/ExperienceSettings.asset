@@ -35,11 +35,14 @@ MonoBehaviour:
   micFallbackFeedbackGazeSeconds: 5
   startupAttractionSeconds: 25
   firstSearchEnabled: 1
-  firstSearchMoveSpeed: 0.5
+  firstSearchMoveSpeed: 1.5
   firstSearchRadius: 1
   firstSearchEyeHeight: 1.2
-  firstSearchHoldSeconds: 0.6
-  firstSearchVoiceInterval: 4
+  firstSearchHoldSeconds: 1
+  firstSearchVoiceInterval: 10
+  firstSearchExpressionInterval: 15
+  firstSearchRecenterEnterDegrees: 30
+  firstSearchRecenterExitDegrees: 10
   faceModelAsset: {fileID: 5022602860645237092, guid: dcee2b568a434aebbb5152ff29676040, type: 3}
   faceDetectionInterval: 0.33
   faceConfThreshold: 0.6
@@ -63,3 +66,4 @@ MonoBehaviour:
   selfAudioTailSeconds: 0.3
   teacherFaceConfirmSeconds: 1.5
   stardustPathEnabled: 1
+  stardustPathTeacherLostSeconds: 3

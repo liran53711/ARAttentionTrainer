@@ -117,6 +117,38 @@ public class IPWorldView : MonoBehaviour
     /// <summary>精灵当前的世界位置（平滑后的渲染位置；语音空间定位用）。</summary>
     public Vector3 CurrentWorldPos => _hasRenderPos ? _renderWorldPos : transform.position;
 
+    /// <summary>是否已经建立过渲染位置（首帧/重生前为 false——回中判定要跳过这些帧）。</summary>
+    public bool HasRenderPos => _hasRenderPos;
+
+    // 漫游表情轮换（2026-12-01 用户定调：漫游时表情要丰富）——2D 表情泡泡 + 模型面部同步换。
+    static readonly (string sticker, string expr)[] RoamExpressions =
+    {
+        ("search_curious", "Curious"),
+        ("search_hopeful", "Smile"),
+        ("surprised_spot", "Surprised"),
+        ("wink", "Curious"),
+        ("laugh", "Smile"),
+        ("blink", "Smile"),
+        ("idle_smile", "Smile"),
+        ("proud", "Encourage"),
+    };
+
+    /// <summary>漫游表情轮换：按序号切一张表情泡泡，并同步模型面部表情。
+    /// 由驱动层在"飞回视野中心到达"或"每 15s 兜底"时调用。</summary>
+    public void PlayRoamExpression(int serial)
+    {
+        if (RoamExpressions.Length == 0) return;
+        EnsureStick();
+        int i = ((serial % RoamExpressions.Length) + RoamExpressions.Length) % RoamExpressions.Length;
+        _fx?.PlaySticker(RoamExpressions[i].sticker, 2.8f);
+        if (_expr != null)
+        {
+            _exprCurrent = RoamExpressions[i].expr;
+            _expr.ClearExpressions();
+            _expr.SetExpression(RoamExpressions[i].expr, 1f);
+        }
+    }
+
     /// <summary>精灵可视根节点（3D 模型优先，否则 2D 占位贴图）。
     /// 语音播放器用它做空间跟随：声音始终从精灵所在方位传来。</summary>
     public Transform VisualTransform
@@ -223,8 +255,8 @@ public class IPWorldView : MonoBehaviour
         if (animator != null)
         {
             string st = _visualAnim == IPAnimState.Companion ? "CompanionIdle"
-                      : (_visualAnim == IPAnimState.Guiding || _visualAnim == IPAnimState.Search) ? "GuideFly"
-                      : "IdleFly";
+                      : _visualAnim == IPAnimState.Guiding ? "GuideFly"
+                      : "IdleFly"; // 含 Search：漫游改为平稳悬停，不再 GuideFly 挥手
             animator.CrossFadeInFixedTime(st, 0.15f);
         }
         Debug.Log($"[IP] 庆典收尾 → 恢复情绪/动画（视觉状态={_visualAnim}）");
@@ -288,6 +320,7 @@ public class IPWorldView : MonoBehaviour
     int _lastVersion = -1;
     int _lastSegVersion = -1;
     bool _wasWorldOverride;    // 上一帧是否走世界坐标覆盖（首寻/指路），离开时强制重锚
+    bool _snapRenderNext;      // 离开世界覆盖后第一帧：直接吸附到老师框右上角（用户定调"立刻移动"）
     bool _everHadValidTarget;
     float _invalidDuration;     // 连续无目标时长（>10s 回到"从未锁过"的跟随语义）
     float _lastDiagTime;
@@ -415,6 +448,13 @@ public class IPWorldView : MonoBehaviour
         bool anchorable = targetValid || signpostMode || segChanged || !_everHadValidTarget;
         bool leftWorldOverride = _wasWorldOverride && !worldOverrideActive && targetValid;
         _wasWorldOverride = worldOverrideActive;
+        if (leftWorldOverride)
+        {
+            // ★2026-12-01：第一次看到老师（结束首寻漫游）→ 精灵"立刻"贴到老师框右上角。
+            //   这里跳过锚点低通、并吸附渲染位置，避免从漫游位置慢慢飘过去挡住老师。
+            _hasWorldPos = false;
+            _snapRenderNext = true;
+        }
         bool rebuild = !_hasWorldPos || leftWorldOverride
                     || (targetValid && refreshTeacherAnchor) // 新脸批次：精灵锚点跟到最新老师位置
                     || (anchorable && (versionChanged || animMoved || segChanged));
@@ -500,7 +540,14 @@ public class IPWorldView : MonoBehaviour
         // 首寻漫游：路径点跨度可达数米，不能用普通 snapDistance 瞬移；用更高的限速平滑飞过去。
         float snapDist = worldOverrideActive ? 8f : snapDistance;
         float maxSpd = worldOverrideActive ? worldOverrideMaxSpeed : maxSpeed;
-        if (!_hasRenderPos || Vector3.Distance(_renderWorldPos, _lastWorldPos) > snapDist)
+        if (_snapRenderNext)
+        {
+            _renderWorldPos = _lastWorldPos; // 看到老师的第一帧：立刻贴到框右上角
+            _posVel = Vector3.zero;
+            _hasRenderPos = true;
+            _snapRenderNext = false;
+        }
+        else if (!_hasRenderPos || Vector3.Distance(_renderWorldPos, _lastWorldPos) > snapDist)
         {
             _renderWorldPos = _lastWorldPos; // 首帧/大跨度（重生）→ 吸附
             _posVel = Vector3.zero;
@@ -682,8 +729,13 @@ public class IPWorldView : MonoBehaviour
         }
         if (animator != null)
         {
-            animator.SetBool("Guiding", visual == IPAnimState.Guiding || visual == IPAnimState.Search);
+            // ★2026-12-01 用户定调：漫游时不要一直挥手。
+            //   之前 Search 也置 Guiding=true → 播 GuideFly（1s 循环，手臂一直动，看起来在挥手）。
+            //   现在 Search 走平稳悬停 IdleFly；只在进入漫游（=精灵打招呼）时挥手一次。
+            animator.SetBool("Guiding", visual == IPAnimState.Guiding);
             animator.SetBool("Companion", visual == IPAnimState.Companion);
+            if (visual == IPAnimState.Search && prev != IPAnimState.Search)
+                animator.SetTrigger("Wave"); // 打招呼挥手（Wave 单次动作，播完回 IdleFly）
             // 2026-10-24：注视/倾听态用 IdleFly（不带 CompanionIdle 的右臂挥手）；
             // 建模师 Listen 动作到位后，Task 7 再把它换成 Listening 状态。
             if (visual == IPAnimState.Attentive || visual == IPAnimState.Listening)
