@@ -3,8 +3,9 @@
 //   状态 = 交付包 8 个剪辑（名称逐字一致）；参数 = 项目侧 IPWorldView 驱动的一套：
 //     Guiding(bool)   → IdleFly ↔ GuideFly
 //     Companion(bool) → IdleFly ↔ CompanionIdle（与 Guiding 互斥，由驱动层保证）
-//     Appear/Feedback/Peek(Trigger) → 一次性动画，播完回 IdleFly（bool 再接管）
+//     Appear/Feedback/Peek/Point/Wave(Trigger) → 一次性动画，播完回 IdleFly（bool 再接管）
 //   循环剪辑（IdleFly/GuideFly/CompanionIdle）的循环标记已由 SpriteModelImporter 设好。
+//   2026-12-01：加 Wave —— 仅"打招呼"时挥手一次；漫游（Search）不再走 GuideFly 循环。
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -21,9 +22,10 @@ public static class IpAnimatorBuilder
         var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>(Path);
         if (existing != null)
         {
-            if (existing.parameters.Any(p => p.name == "Point")) return existing;
-            AssetDatabase.DeleteAsset(Path); // 旧版本（缺 Point 参数）→ 删除重建
-            Debug.Log("[IpAnim] 检测到旧版控制器（无 Point）→ 重建");
+            if (existing.parameters.Any(p => p.name == "Point") &&
+                existing.parameters.Any(p => p.name == "Wave")) return existing;
+            AssetDatabase.DeleteAsset(Path); // 旧版本（缺 Point/Wave 参数）→ 删除重建
+            Debug.Log("[IpAnim] 检测到旧版控制器（无 Point 或 Wave）→ 重建");
         }
 
         var clips = AssetDatabase.LoadAllAssetsAtPath(FbxPath).OfType<AnimationClip>()
@@ -42,6 +44,7 @@ public static class IpAnimatorBuilder
         ctrl.AddParameter("Feedback", AnimatorControllerParameterType.Trigger);
         ctrl.AddParameter("Peek", AnimatorControllerParameterType.Trigger);
         ctrl.AddParameter("Point", AnimatorControllerParameterType.Trigger); // "找老师"指向手势（引导路激活期间周期触发）
+        ctrl.AddParameter("Wave", AnimatorControllerParameterType.Trigger);  // 打招呼挥手（首寻开始时一次）
 
         var sm = ctrl.layers[0].stateMachine;
         var idle = State(sm, "IdleFly", Clip("IdleFly"));
@@ -51,6 +54,7 @@ public static class IpAnimatorBuilder
         var feedback = State(sm, "HappyFeedback", Clip("HappyFeedback"));
         var peek = State(sm, "Peek", Clip("Peek"));
         var point = State(sm, "Point", Clip("Point"));
+        var wave = State(sm, "Wave", Clip("Wave"));
         sm.defaultState = idle;
 
         // 基础层互切（0.18s 交叉；bool 互斥由驱动层保证）
@@ -66,10 +70,12 @@ public static class IpAnimatorBuilder
         Any(sm, feedback, "Feedback", 0.12f);
         Any(sm, peek, "Peek", 0.12f);
         Any(sm, point, "Point", 0.12f);
+        Any(sm, wave, "Wave", 0.12f);
         Back(sm, appear, idle, 0.9f, 0.15f);
         Back(sm, feedback, idle, 0.9f, 0.15f);
         Back(sm, peek, idle, 0.9f, 0.15f);
         Back(sm, point, idle, 0.9f, 0.15f);
+        Back(sm, wave, idle, 0.9f, 0.15f);
 
         EditorUtility.SetDirty(ctrl);
         AssetDatabase.SaveAssets();

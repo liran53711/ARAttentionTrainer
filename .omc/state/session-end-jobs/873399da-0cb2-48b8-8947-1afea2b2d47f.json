@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "jobId": "b494fe5d-48fb-4e8d-b90c-015a3b53b823",
+  "sessionId": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+  "scopeKey": "64f5a65f695bc0ffbe72a5915a65271391b8d96f86fa8fc689d2b4db6477de3e",
+  "revision": 72,
+  "createdAt": "2026-12-01T09:22:22.493Z",
+  "updatedAt": "2026-12-01T09:22:56.704Z",
+  "producerGraceExpiresAt": "2026-12-01T09:22:52.494Z",
+  "bestEffortDeadlineAt": "2026-12-01T09:23:45.494Z",
+  "producers": {
+    "core": {
+      "state": "sealed",
+      "intentKey": "acb5c4d628de70beca21cbaa3051fe7585daf8d889b6775d596ffa28b6120ac2",
+      "payloadDigest": "acb5c4d628de70beca21cbaa3051fe7585daf8d889b6775d596ffa28b6120ac2",
+      "sealedAt": "2026-12-01T09:22:53.805Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-01T09:22:22.493Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "febf6dba2f2536433960a07f7cedce72e946b43ced0896570df80f017b8914d2",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "ended_at": "2026-12-01T09:22:53.075Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-01T09:22:52.752Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "3a239ba0-6e08-40e3-95fd-8c233250bbdd",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:53.794Z"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "1719cd1ef5b51e0269b78c4cb8c9308c9c1f7b82fd1c067fc034c060f23863f5",
+      "payload": {},
+      "budgetMs": 9000,
+      "completedAt": "2026-12-01T09:22:22.493Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "cee6ac31df545408e1e822247ac249b3f8182a98a5fe8e448ae3b251e55bdee1",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "ended_at": "2026-12-01T09:22:53.075Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-01T09:22:53.848Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "c0ebd65f-8cde-458c-ace2-1b21e1aec299",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:54.281Z"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "1f1370c4ac056606059d517e2f106b602d8cbcb04587b3fcc5f3b9f89e649cd0",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "ended_at": "2026-12-01T09:22:53.075Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-01T09:22:54.303Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "0e493b51-8d4c-4a7a-bf27-57487c10c9e3",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:54.745Z"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "0b3a8b47c28b26d56aca004d4f572b96c118f16819c0d35162418816f9a5420a",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "claimedAt": "2026-12-01T09:22:54.768Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "3ccd231e-6026-43fe-8141-b5210dd65087",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:55.148Z"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "d068ede2655bf89e0c0950e087d0603d7dcf45538e94f20a654d08c6f4841895",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "ended_at": "2026-12-01T09:22:53.075Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-01T09:22:55.171Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "30e2acca-125f-44cf-9171-49969cb20418",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:55.520Z"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "89c0438ff63097ce04beb60efb87292ff68a7af350a0ee331f3de9dbf42d62fc",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "ended_at": "2026-12-01T09:22:53.075Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-01T09:22:55.548Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "b59da3a2-3f38-4a56-9610-af99fc5eff65",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:55.918Z"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "31fe8f6e1cf204e27006de511df257326fdd98655122ca437013e8779ffc735b",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "metrics": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "ended_at": "2026-12-01T09:22:53.075Z",
+          "reason": "clear",
+          "agents_spawned": 0,
+          "agents_completed": 0,
+          "modes_used": []
+        }
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-01T09:22:55.941Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "a4fb3fb5-da35-4680-9305-fd404c4ffbfd",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:56.283Z"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "completed",
+      "attempts": 1,
+      "idempotencyKey": "408951e1348d4a381fd7b22db242636c91151ee01597146cf28243ae3875d0be",
+      "payload": {
+        "transcriptPath": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+        "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+        "reason": "clear",
+        "input": {
+          "session_id": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+          "transcript_path": "C:\\Users\\Administrator\\.claude\\projects\\D--Development-Unity-ARAttentionTrainer\\873399da-0cb2-48b8-8947-1afea2b2d47f.jsonl",
+          "cwd": "D:\\Development\\Unity\\ARAttentionTrainer",
+          "prompt_id": "601ff59a-810b-4f99-885e-b625d70eef9a",
+          "hook_event_name": "SessionEnd",
+          "reason": "clear"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 2000,
+      "claimedAt": "2026-12-01T09:22:56.337Z",
+      "runner": {
+        "attempt": 1,
+        "runnerNonce": "b658c64b-de28-46f5-889e-8c0afb15c815",
+        "phase": "terminal",
+        "deadlineAt": "2026-12-01T09:23:02.509Z"
+      },
+      "lastOutcomeCode": "completed",
+      "completedAt": "2026-12-01T09:22:56.659Z"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-01T09:22:56.686Z",
+    "ownerNonce": "7e938c04-4e1e-420a-ba83-d0fb160c6aa4"
+  },
+  "completion": {
+    "completedAt": "2026-12-01T09:22:56.686Z",
+    "terminalDigest": "cc37bae2da473cee933b6002012217615eb25b01a59e936ce6b8876dc9fb58b7",
+    "terminalRevision": 71
+  }
+}

@@ -20,6 +20,13 @@ public sealed class IpPointAim : MonoBehaviour
     [Tooltip("指向的世界坐标（老师锚点）")]
     public Vector3 targetWorld;
 
+    [Tooltip("单次最大旋转角（度）——防止老师位于身后时整条手臂穿过躯干，手\"消失\"")]
+    public float maxDeltaDegrees = 100f;
+
+    [Tooltip("目标在模型身后时，把指向抬向前上方的最小前向/高度分量（模型局部系）")]
+    public float minForward = 0.15f;
+    public float minUp = 0.35f;
+
     Transform _upperArm;
     Transform _forearm;
     Transform _hand;
@@ -59,9 +66,25 @@ public sealed class IpPointAim : MonoBehaviour
         Vector3 desired = targetWorld - shoulder;
         if (current.sqrMagnitude < 1e-6f || desired.sqrMagnitude < 1e-6f) return;
 
+        // ★2026-12-01 用户实测"看到老师后一只手不见了"：
+        //   老师常在模型身后，整条右臂被硬转到身后时会穿进躯干/披风，手就看不见了。
+        //   ① 目标在身后 → 把指向抬到前上方（宁可指得略偏，也保证手臂在身体外侧可见）；
+        //   ② 单次旋转幅度限幅，避免极端姿态把蒙皮翻到体内。
+        Vector3 desiredLocal = transform.InverseTransformDirection(desired);
+        if (desiredLocal.z < minForward)
+        {
+            desiredLocal = new Vector3(
+                desiredLocal.x,
+                Mathf.Max(desiredLocal.y, minUp),
+                Mathf.Max(desiredLocal.z, minForward));
+            desiredLocal.Normalize();
+            desired = transform.TransformDirection(desiredLocal);
+        }
+
         // 世界空间最短弧：整条手臂（前臂/手跟随）转到老师方向。
         // 只改右臂，头部/躯干仍由 IPWorldView 控制为面向孩子。
         Quaternion delta = Quaternion.FromToRotation(current.normalized, desired.normalized);
+        delta = Quaternion.RotateTowards(Quaternion.identity, delta, maxDeltaDegrees);
         _upperArm.rotation = delta * _upperArm.rotation;
     }
 }

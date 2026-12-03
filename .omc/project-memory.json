@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1795936583706,
+  "lastScanned": 1796116921131,
   "projectRoot": "D:\\Development\\Unity\\ARAttentionTrainer",
   "techStack": {
     "languages": [],
@@ -38,7 +38,7 @@
       "path": "Assets",
       "purpose": "Static assets",
       "fileCount": 19,
-      "lastAccessed": 1795936583650,
+      "lastAccessed": 1796116921088,
       "keyFiles": [
         "Art.meta",
         "InputSystem_Actions.inputactions",
@@ -51,14 +51,14 @@
       "path": "build",
       "purpose": "Build output",
       "fileCount": 0,
-      "lastAccessed": 1795936583650,
+      "lastAccessed": 1796116921089,
       "keyFiles": []
     },
     "Builds": {
       "path": "Builds",
       "purpose": null,
       "fileCount": 165,
-      "lastAccessed": 1795936583652,
+      "lastAccessed": 1796116921091,
       "keyFiles": [
         "anim-probe.log",
         "ARAttention-device.apk",
@@ -71,7 +71,7 @@
       "path": "docs",
       "purpose": "Documentation",
       "fileCount": 4,
-      "lastAccessed": 1795936583652,
+      "lastAccessed": 1796116921091,
       "keyFiles": [
         "assets-index.md",
         "git-guide.md",
@@ -82,8 +82,8 @@
     "Library": {
       "path": "Library",
       "purpose": null,
-      "fileCount": 29,
-      "lastAccessed": 1795936583653,
+      "fileCount": 30,
+      "lastAccessed": 1796116921092,
       "keyFiles": [
         "AnnotationManager",
         "ArtifactDB",
@@ -95,18 +95,21 @@
     "Logs": {
       "path": "Logs",
       "purpose": null,
-      "fileCount": 2,
-      "lastAccessed": 1795936583654,
+      "fileCount": 7,
+      "lastAccessed": 1796116921093,
       "keyFiles": [
+        "AssetImportWorker0.log",
+        "AssetImportWorker1.log",
         "Packages-Update.log",
-        "shadercompiler-UnityShaderCompiler.exe-0.log"
+        "shadercompiler-AssetImportWorker0-0.log",
+        "shadercompiler-AssetImportWorker1-0.log"
       ]
     },
     "Packages": {
       "path": "Packages",
       "purpose": null,
       "fileCount": 2,
-      "lastAccessed": 1795936583654,
+      "lastAccessed": 1796116921093,
       "keyFiles": [
         "manifest.json",
         "packages-lock.json"
@@ -116,7 +119,7 @@
       "path": "ProjectSettings",
       "purpose": null,
       "fileCount": 25,
-      "lastAccessed": 1795936583655,
+      "lastAccessed": 1796116921094,
       "keyFiles": [
         "AudioManager.asset",
         "ClusterInputManager.asset",
@@ -129,14 +132,26 @@
       "path": "source-art",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1795936583655,
+      "lastAccessed": 1796116921094,
       "keyFiles": []
+    },
+    "Temp": {
+      "path": "Temp",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1796116921095,
+      "keyFiles": [
+        "FSTimeGet-11ebf71794eaa4f4d99629a98cf29184",
+        "FSTimeGet-2b179a159112cac45943f154873461b5",
+        "FSTimeGet-af862cd40cf384347b7d4cc9a203b87f",
+        "UnityLockfile"
+      ]
     },
     "tools": {
       "path": "tools",
       "purpose": null,
       "fileCount": 2,
-      "lastAccessed": 1795936583656,
+      "lastAccessed": 1796116921095,
       "keyFiles": [
         "analyze_sessions.py",
         "pull_sessions.sh"
@@ -146,7 +161,7 @@
       "path": "UserSettings",
       "purpose": null,
       "fileCount": 3,
-      "lastAccessed": 1795936583656,
+      "lastAccessed": 1796116921096,
       "keyFiles": [
         "EditorUserSettings.asset",
         "Search.index",
@@ -157,7 +172,7 @@
       "path": "Assets\\Models",
       "purpose": "Data models",
       "fileCount": 6,
-      "lastAccessed": 1795936583657,
+      "lastAccessed": 1796116921096,
       "keyFiles": [
         "blazeface_face.onnx",
         "blazeface_face.onnx.meta",
@@ -168,86 +183,62 @@
   "hotPaths": [
     {
       "path": "Assets/Scripts/Editor/DeviceSceneCreator.cs",
-      "accessCount": 2.043662922356398,
-      "lastAccessed": 1795789454818,
+      "accessCount": 5.932987978084713,
+      "lastAccessed": 1796123146915,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/Core/M3DebugDriver.cs",
-      "accessCount": 3.273059125135131,
-      "lastAccessed": 1795937143207,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/UI/StardustPath.cs",
-      "accessCount": 15.682178440568087,
-      "lastAccessed": 1795524117520,
+      "accessCount": 34.65857253470376,
+      "lastAccessed": 1796125430537,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/UI/IPWorldView.cs",
-      "accessCount": 19.60316717944033,
-      "lastAccessed": 1795526518473,
+      "accessCount": 6.931661725446197,
+      "lastAccessed": 1796125396551,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/Core/FirstSearchLogic.cs",
-      "accessCount": 5.892087826835806,
-      "lastAccessed": 1795523766085,
+      "accessCount": 6.003380269778103,
+      "lastAccessed": 1796120137373,
       "type": "file"
     },
     {
       "path": "Assets/Tests/EditMode/FirstSearchLogicTests.cs",
-      "accessCount": 6.888362239169524,
-      "lastAccessed": 1795523866610,
+      "accessCount": 5.012649361680098,
+      "lastAccessed": 1796120147139,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/Core/ExperienceSettings.cs",
-      "accessCount": 2.2169991197536656,
-      "lastAccessed": 1795936920534,
+      "accessCount": 5.25947512905582,
+      "lastAccessed": 1796125401866,
       "type": "file"
     },
     {
       "path": "Assets/Settings/ExperienceSettings.asset",
-      "accessCount": 2.973556881542072,
-      "lastAccessed": 1795523830875,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Tests/EditMode/StardustPathTests.cs",
-      "accessCount": 2.974647527137707,
-      "lastAccessed": 1795523542176,
+      "accessCount": 3.8575254029746904,
+      "lastAccessed": 1796125404437,
       "type": "file"
     },
     {
       "path": "README.md",
-      "accessCount": 1.4393410940039666,
-      "lastAccessed": 1795936762483,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/UI/StarPathAnchorLogic.cs",
-      "accessCount": 1.9976050725558236,
-      "lastAccessed": 1795523290015,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/Core/MeteorLogic.cs",
-      "accessCount": 2.994333962358115,
-      "lastAccessed": 1795523615000,
+      "accessCount": 14.790997784236687,
+      "lastAccessed": 1796125419383,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/Audio/VoiceCuePlayer.cs",
-      "accessCount": 7.971419090495898,
-      "lastAccessed": 1795524139198,
+      "accessCount": 1.0670405757744734,
+      "lastAccessed": 1796119751269,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/UI/StickFigureIp.cs",
-      "accessCount": 5.895908582786513,
-      "lastAccessed": 1795526528584,
+      "accessCount": 2.051565802245892,
+      "lastAccessed": 1796117223182,
       "type": "file"
     },
     {
@@ -257,135 +248,69 @@
       "type": "file"
     },
     {
-      "path": "Assets/Scripts/Core/M3SimScenario.cs",
-      "accessCount": 1.9956162150129002,
-      "lastAccessed": 1795523567708,
-      "type": "file"
-    },
-    {
       "path": "Assets",
-      "accessCount": 1.9922675082865764,
-      "lastAccessed": 1795524001514,
+      "accessCount": 2.972766248764151,
+      "lastAccessed": 1796120070230,
       "type": "directory"
     },
     {
-      "path": "Assets/Tests/EditMode/LevelFallbackTests.cs",
-      "accessCount": 1.9959408186303276,
-      "lastAccessed": 1795523545564,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Tests/EditMode/StarPathAnchorLogicTests.cs",
-      "accessCount": 1.9959921235611862,
-      "lastAccessed": 1795523539438,
-      "type": "file"
-    },
-    {
       "path": "Assets/Scripts/Editor/M3SimHarness.cs",
-      "accessCount": 3.9871688824602955,
-      "lastAccessed": 1795524058673,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Tests/EditMode/MeteorLogicTests.cs",
-      "accessCount": 1.9963590695974898,
-      "lastAccessed": 1795523534399,
+      "accessCount": 1.983650666645413,
+      "lastAccessed": 1796123646667,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/Core/AttentionFlowLogic.cs",
-      "accessCount": 1.1453304588035935,
-      "lastAccessed": 1795936898202,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Tests/EditMode/AttentionFlowLogicTests.cs",
-      "accessCount": 4.991870424854435,
-      "lastAccessed": 1795523718861,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/Audio/AudioCuePlayer.cs",
-      "accessCount": 1,
-      "lastAccessed": 1795523400057,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/Editor/StardustPreview.cs",
-      "accessCount": 1.9999704775003293,
-      "lastAccessed": 1795523648800,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/Core/ConversationGateLogic.cs",
-      "accessCount": 1.9976546303653262,
-      "lastAccessed": 1795523983971,
+      "accessCount": 3.2204731671030395,
+      "lastAccessed": 1796125420019,
       "type": "file"
     },
     {
       "path": "",
-      "accessCount": 1.0358949134493365,
-      "lastAccessed": 1795938544570,
+      "accessCount": 1.2475015791322712,
+      "lastAccessed": 1796116992367,
       "type": "directory"
     },
     {
-      "path": "Assets/Tests/EditMode/ConversationGateLogicTests.cs",
-      "accessCount": 1,
-      "lastAccessed": 1795523979170,
-      "type": "file"
-    },
-    {
       "path": "docs/specs/2026-10-25-voice-cue-map.md",
-      "accessCount": 1.10940856629631,
-      "lastAccessed": 1795936920852,
+      "accessCount": 2.2533236319017558,
+      "lastAccessed": 1796120065800,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/UI/SpriteExpressionController.cs",
-      "accessCount": 1,
-      "lastAccessed": 1795526385362,
+      "accessCount": 1.0085601147096905,
+      "lastAccessed": 1796119793881,
       "type": "file"
     },
     {
       "path": "docs/specs/2026-10-10-ip-3d-model-requirements.md",
-      "accessCount": 1,
-      "lastAccessed": 1795526385520,
+      "accessCount": 1.0087325287138382,
+      "lastAccessed": 1796117308367,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/Editor/IpAnimatorBuilder.cs",
-      "accessCount": 1,
-      "lastAccessed": 1795526390243,
+      "accessCount": 7.000237158351413,
+      "lastAccessed": 1796117603808,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/UI/IpEffects.cs",
-      "accessCount": 7.113984254962282,
-      "lastAccessed": 1795789586648,
+      "accessCount": 2.50026559437409,
+      "lastAccessed": 1796119990922,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/UI/IpEmoteBubble.cs",
-      "accessCount": 11.119945185542198,
-      "lastAccessed": 1795789423247,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Art/IP/face_cheer.png",
-      "accessCount": 1,
-      "lastAccessed": 1795526444895,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Art/IP/face_hum.png",
-      "accessCount": 1,
-      "lastAccessed": 1795526445014,
+      "accessCount": 5.706119190881555,
+      "lastAccessed": 1796125414904,
       "type": "file"
     },
     {
       "path": "Assets/Scripts/UI/IpPointAim.cs",
-      "accessCount": 1,
-      "lastAccessed": 1795526504078,
+      "accessCount": 3.0057184158266783,
+      "lastAccessed": 1796123592992,
       "type": "file"
     },
     {
@@ -395,46 +320,10 @@
       "type": "file"
     },
     {
-      "path": "docs/README.md",
-      "accessCount": 1.037207782687997,
-      "lastAccessed": 1795936863435,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Art/IP/face_point_call.png",
-      "accessCount": 1,
-      "lastAccessed": 1795789337391,
-      "type": "file"
-    },
-    {
-      "path": "Assets/Scripts/UI/FlipbookEffect.cs",
-      "accessCount": 1,
-      "lastAccessed": 1795789389329,
-      "type": "file"
-    },
-    {
-      "path": "ProjectSettings/ProjectVersion.txt",
-      "accessCount": 1,
-      "lastAccessed": 1795936852990,
-      "type": "file"
-    },
-    {
-      "path": "Packages/manifest.json",
-      "accessCount": 1,
-      "lastAccessed": 1795936853114,
-      "type": "file"
-    },
-    {
       "path": "Assets/Scripts",
-      "accessCount": 3.999056858405491,
-      "lastAccessed": 1795936897615,
+      "accessCount": 4.754918704996998,
+      "lastAccessed": 1796123322106,
       "type": "directory"
-    },
-    {
-      "path": "docs/assets-index.md",
-      "accessCount": 1,
-      "lastAccessed": 1795936863399,
-      "type": "file"
     },
     {
       "path": "docs/measurements/2026-10-08-m2-device.md",
@@ -465,6 +354,132 @@
       "accessCount": 1,
       "lastAccessed": 1795938544308,
       "type": "directory"
+    },
+    {
+      "path": "revise.md",
+      "accessCount": 1,
+      "lastAccessed": 1796117260384,
+      "type": "file"
+    },
+    {
+      "path": "docs",
+      "accessCount": 1.9997463194556715,
+      "lastAccessed": 1796117308214,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Scripts/Editor/IpModelValidator.cs",
+      "accessCount": 1.9804277693129217,
+      "lastAccessed": 1796119740642,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Scripts/FrameSource",
+      "accessCount": 1,
+      "lastAccessed": 1796117280789,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Scripts/FrameSource/PcaFrameSource.cs",
+      "accessCount": 1,
+      "lastAccessed": 1796117287071,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/BuildScript.cs",
+      "accessCount": 1.9983822337076669,
+      "lastAccessed": 1796117592328,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Tests",
+      "accessCount": 1,
+      "lastAccessed": 1796117585718,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Scripts/Audio/VoiceArbiter.cs",
+      "accessCount": 1,
+      "lastAccessed": 1796119757666,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/IpModelRenderBatch.cs",
+      "accessCount": 1,
+      "lastAccessed": 1796123146815,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_render/10_anim_IdleFly.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123250496,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_render/17_anim_Wave.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123250591,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/AnimClipProbe.cs",
+      "accessCount": 1,
+      "lastAccessed": 1796123283713,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/Editor/AnimChannelProbe.cs",
+      "accessCount": 1,
+      "lastAccessed": 1796123336489,
+      "type": "file"
+    },
+    {
+      "path": "Assets/Scripts/UI/StardustPath.cs",
+      "accessCount": 2.969550839526615,
+      "lastAccessed": 1796125420519,
+      "type": "directory"
+    },
+    {
+      "path": "Assets/Scripts/Editor/IpAnimSequenceProbe.cs",
+      "accessCount": 1,
+      "lastAccessed": 1796123496425,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_render/16_anim_Point.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123517773,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_render/12_anim_CompanionIdle.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123517927,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_seq/IdleFly_t1.20.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123547724,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_seq/Wave_t0.15.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123547961,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_seq/IdleFly_t0.00.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123629710,
+      "type": "file"
+    },
+    {
+      "path": "Builds/ip_seq/CompanionIdle_t5.00.png",
+      "accessCount": 1,
+      "lastAccessed": 1796123629869,
+      "type": "file"
     }
   ],
   "userDirectives": []

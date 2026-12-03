@@ -1,0 +1,13 @@
+{
+  "jobId": "b494fe5d-48fb-4e8d-b90c-015a3b53b823",
+  "action": "python-cleanup",
+  "attempt": 1,
+  "runnerNonce": "0e493b51-8d4c-4a7a-bf27-57487c10c9e3",
+  "ownerNonce": "7e938c04-4e1e-420a-ba83-d0fb160c6aa4",
+  "runner": {
+    "pid": 11148,
+    "processStartIdentity": "ticks:639317137743443536"
+  },
+  "deadlineAt": "2026-12-01T09:23:02.509Z",
+  "idempotencyKey": "1f1370c4ac056606059d517e2f106b602d8cbcb04587b3fcc5f3b9f89e649cd0"
+}

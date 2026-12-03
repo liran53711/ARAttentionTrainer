@@ -204,8 +204,9 @@ public class IpEffects : MonoBehaviour
         if (Application.isPlaying) _dust.Play();
     }
 
-    /// <summary>完整表情泡泡：同一关键词正在播就不重开；新关键词直接替换。</summary>
-    void PlaySticker(string kind, float holdSec)
+    /// <summary>完整表情泡泡：同一关键词正在播就不重开；新关键词直接替换。
+    /// public：漫游表情轮换（IPWorldView.PlayRoamExpression）会直接调用。</summary>
+    public void PlaySticker(string kind, float holdSec)
     {
         EnsureBubble();
         if (_bubble == null) return;

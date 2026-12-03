@@ -19,6 +19,18 @@
       "attempts": 0,
       "retryAt": "2026-11-29T07:16:37.701Z",
       "acknowledgedAt": "2026-11-29T07:17:11.902Z"
+    },
+    {
+      "sessionId": "59f060cf-6f4a-46d6-a198-4a80f8c1c775",
+      "attempts": 0,
+      "retryAt": "2026-12-01T09:22:08.937Z",
+      "acknowledgedAt": "2026-12-01T09:22:42.485Z"
+    },
+    {
+      "sessionId": "873399da-0cb2-48b8-8947-1afea2b2d47f",
+      "attempts": 0,
+      "retryAt": "2026-12-01T09:22:22.503Z",
+      "acknowledgedAt": "2026-12-01T09:22:56.711Z"
     }
   ]
 }

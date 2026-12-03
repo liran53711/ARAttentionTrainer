@@ -23,7 +23,9 @@
 
 ## 1. 首寻（第一次找到老师前）
 
-每 4 秒轮播一句（Ambient）：
+**2026-12-01 起（v10.1）**：漫游路径相对**当前视野中心**；**每飞扑一次**触发一句（Ambient），
+没有飞扑时每 **10 秒**兜底一句；台词从下面 7 句轮换（序号递增轮换，不会原地重复同一句）。
+表情：每 **15 秒**轮换一次；**视野移开 → 精灵飞回视野中心到达**时额外换一次表情。
 
 | 语音 | 文件 | 台词 |
 |---|---|---|
@@ -32,6 +34,8 @@
 | SearchHere | `voice_search_here.mp3` | 我在这里呀～ |
 | SearchAgain | `voice_search_again.mp3` | 再找找看～ |
 | SearchWhere | `voice_search_where.mp3` | 咦，老师在哪儿呢？ |
+| Start | `voice_start.mp3` | 我们一起来找老师吧！ |
+| Confused | `voice_confused.mp3` | 老师去哪里了呢？我来找找吧。 |
 
 首次检测到老师（Critical）：
 
