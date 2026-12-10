@@ -104,12 +104,14 @@ public static class M3SimHarness
         float dt = 1f / 30f;
         int ticks = Mathf.CeilToInt((scenario.TotalDuration + 3f) / dt);
         int invisibleStreak = 0;
-        float pathWhileLookingStreak = 0f;
+        float noTeacherStreak = 0f;    // 连续未检测到老师（星路 ≥3s 规则校验）
+        float teacherStreak = 0f;      // 连续检测到老师（回归后给检测留 1s 余量）
         int attentiveWatchingTicks = 0;
         int fakeDropsBefore = -1;
         bool anchorLossReported = false;
         bool earlyPathReported = false;
-        bool pathWhileLookingReported = false;
+        bool pathWhilePresentReported = false;
+        bool pathTooEarlyReported = false;
         var sw = System.Diagnostics.Stopwatch.StartNew();
 
         for (int i = 0; i < ticks; i++)
@@ -138,13 +140,22 @@ public static class M3SimHarness
                 violations.Add($"[锚点丢失] t={now:F1}s 第一次找到老师后锚点不应清除");
             }
 
-            // I5 星路与注视互斥：重新看老师后最多允许 1s 过渡（returnConfirm=0.3s）
-            if (driver.PathVisibleProbe && driver.LookingProbe) pathWhileLookingStreak += dt;
-            else pathWhileLookingStreak = 0f;
-            if (pathWhileLookingStreak > 1.0f && !pathWhileLookingReported)
+            // I5 星路显示规则（2026-12-01）：老师锚点已建 + 老师检测连续丢失 ≥3s。
+            //   剧本用"人体 + 属于该人体的脸"作为老师检测信号（海报假脸段不算老师）：
+            //   ① 老师被检测到时星路绝不显示（检测刷新留 1s 余量）；
+            //   ② 老师刚丢失不足 2.5s 时不能提前显示（人脸新鲜度还会延续约 1.5s）。
+            if (scenario.CurrentTeacherDetected) { teacherStreak += dt; noTeacherStreak = 0f; }
+            else { noTeacherStreak += dt; teacherStreak = 0f; }
+            if (driver.PathVisibleProbe && scenario.CurrentTeacherDetected &&
+                teacherStreak > 1.0f && !pathWhilePresentReported)
             {
-                pathWhileLookingReported = true;
-                violations.Add($"[星路] t={now:F1}s 孩子正在看老师，星路却持续 >1s");
+                pathWhilePresentReported = true;
+                violations.Add($"[星路] t={now:F1}s 老师已被检测到 {teacherStreak:F1}s，星路却仍显示");
+            }
+            if (driver.PathVisibleProbe && teacherFound && noTeacherStreak < 2.5f && !pathTooEarlyReported)
+            {
+                pathTooEarlyReported = true;
+                violations.Add($"[星路] t={now:F1}s 老师刚丢失 {noTeacherStreak:F1}s 就显示星路（应 ≥3s）");
             }
 
             // I5b 第一次看过老师并移开之前，星路绝不能出现
@@ -187,9 +198,8 @@ public static class M3SimHarness
 
         if (cntGuideBack < 10) violations.Add($"[指路] Guide:Back={cntGuideBack} < 10");
         if (cntGuideReturn < 8) violations.Add($"[指路] Guide:Return={cntGuideReturn} < 8");
-        if (cntPathShow < 8) violations.Add($"[星路] Path:Show={cntPathShow} < 8");
-        if (cntPathShow != cntGuideBack)
-            violations.Add($"[星路] Path:Show={cntPathShow} 与 Guide:Back={cntGuideBack} 应一一对应");
+        // 新规则下星路只在"老师在画面外 ≥3s"时出现（剧本里有明确的老师离场段）
+        if (cntPathShow < 1) violations.Add($"[星路] Path:Show={cntPathShow} < 1（老师离场 ≥3s 时应显示）");
         if (cntFind < 5) violations.Add($"[语音] 找老师语音 Voice:Find={cntFind} < 5");
         if (cntVoicePlayed < 5) violations.Add($"[语音] Voice:Played={cntVoicePlayed} < 5");
 

@@ -23,6 +23,10 @@ public class M3SimScenario : IM3SimInputs
     public float FirstLookAwaySec = -1f;  // 第一次移开视线（应进入指路）
     public float TeacherGoneSec = -1f;    // 老师在 Watching 中离场（应指路但不清锚点）
     public float TeacherReturnSec = -1f;  // 老师回到画面
+
+    /// <summary>当前剧本段里"老师是否被可靠检测到"（人体 + 属于该人体的脸；
+    /// 星路显示规则校验用——海报假脸段虽然画面里有人，但脸不属于该人体，不算老师）。</summary>
+    public bool CurrentTeacherDetected { get; private set; }
     public float FakeFaceStartSec = -1f;  // 海报假脸窗口起点
     public float FakeFaceEndSec = -1f;
 
@@ -153,6 +157,8 @@ public class M3SimScenario : IM3SimInputs
             _segIdx++;
         }
         var seg = _segIdx < _segs.Count ? _segs[_segIdx] : default;
+        // 人脸默认跟随人体框（fcx<0）；显式给定 fcx/fcy 的"海报假脸"不属于该人体。
+        CurrentTeacherDetected = seg.person && seg.faceBox && seg.fcx < 0f;
 
         // 掉帧：保留旧检测批（与真实 Latest 语义一致）
         if (_dropFrames > 0) _dropFrames--;
